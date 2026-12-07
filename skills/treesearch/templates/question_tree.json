@@ -1,0 +1,12 @@
+{
+  "questions_dir": "research/questions",
+  "sources_dir": "research/sources",
+  "tags": "research/tags.md",
+  "tree": "research/00_問いのツリー.md",
+  "procedure": "research/調査の手順.md",
+  "owners": ["Claude", "ユーザー", "未定"],
+  "item_files": [],
+  "ideas_file": "",
+  "check_commands": [],
+  "use_section": "このプロジェクトで使えること"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "treesearch",
+  "owner": { "name": "Pinticketaro" },
+  "plugins": [
+    {
+      "name": "treesearch",
+      "source": "./",
+      "description": "調査を問いのツリーで管理し、並列調査と反証で答えるスキル（Claude Code・Antigravity・ほかのハーネス用の手順つき）"
+    }
+  ]
+}
