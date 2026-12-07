@@ -1,6 +1,6 @@
 # tReesearch
 
-> Open-source multi-agent research and fact-checking framework (Claude Code plugin & cross-harness workflow) that manages investigations as a Markdown Question Tree (`Q1`, `Q1-1`) with reusable Source Library files (`R1`, `R2`), automated integrity checking (`question_tree.py --check`, Python 3 stdlib only), and a 5-stage parallel-research + independent 3-lens refutation pipeline across Claude Code, Antigravity, Codex, ChatGPT, and Gemini.
+> Open-source multi-agent research and fact-checking framework (v0.2.0, Claude Code plugin & cross-harness workflow) that manages investigations as a Markdown Question Tree (`Q1`, `Q1-1`) with reusable Source Library files (`R1`, `R2`), automated integrity checking (`question_tree.py --check`, Python 3 stdlib only), configurable depth (`quick` / `standard` / `deep`) + `mode: verify` refute-only passes, and a 5-stage parallel-research + independent 3-lens refutation pipeline across Claude Code, Antigravity, Codex, ChatGPT, and Gemini.
 
 ## Core Documentation
 

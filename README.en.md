@@ -65,12 +65,15 @@ Example generated index (`00_問いのツリー.md`):
 Each question runs through five stages where refutation happens in **separate, independent contexts**:
 
 ```text
-1. Scope → 2. Parallel Research (3–5 angles) → 3. Claim Synthesis
+1. Scope → 2. Parallel Research (2–5 angles) → 3. Claim Synthesis
 → 4. Independent Refutation (2 agents + 3rd tie-breaker) → 5. Write-up & Automated --check
 ```
 
-- `depth: "quick"` skips stage 4 (status stays `答えあり`, certainty is capped at `候補`).
-- `mode: "verify"` skips stages 2–3: it extracts the claims already in the answer and runs stage 4 only. Results are appended to a "反証の記録" (refutation log) section, and claims already settled there are not re-tested.
+You can tune rigor and cost per question with `depth` and `mode: "verify"`:
+- **`depth: "quick"` (skim)**: Researches 2 angles and skips stage 4 (status stays `答えあり`, certainty is capped at `候補`).
+- **`depth: "standard"` (default)**: Researches 3 angles and refutes the top 3 claims with 2–3 independent agents.
+- **`depth: "deep"` (same as `full: true`)**: Researches 4 angles and refutes the top 5 claims with 3 agents on the default model throughout.
+- **`mode: "verify"` (refute-only pass)**: Skips stages 2–3, extracts claims already in the answer, and runs stage 4 only. Outcomes are appended to the `反証の記録` (refutation log) section, and already-settled claims are not re-tested.
 
 Three refutation lenses:
 - **Lens 1 (Primary text verification)**: Open the cited source and verify exact numbers, conditions, and scope against the claim.
@@ -142,8 +145,8 @@ What `--check` validates automatically:
 - Valid, unique question IDs (`Q1-2`) and source IDs (`R1`), plus existing parent questions
 - Controlled tags (`tags.md`) and allowed owners (`question_tree.json`)
 - Existing target files for all source links, and no orphan sources cited by zero questions
-- Questions marked `確定` (confirmed) must have status `確かめ済み`; `depth`, if present, must be `quick`, `standard`, or `deep`
-- Questions marked `確定` (confirmed) must link at least one source file in the facts section and cannot rely solely on secondary `紹介` summaries
+- Invalid `depth` values (must be `quick`, `standard`, or `deep` when present)
+- Questions marked `確定` (confirmed) must have status `確かめ済み`, link at least one source file in the facts section, and cannot rely solely on secondary `紹介` summaries
 - Up-to-date `00_問いのツリー.md` tree index
 
 ### Multi-User & Security Guardrails
@@ -169,6 +172,9 @@ What `--check` validates automatically:
 
 ### Q. How is tReesearch different from standard Deep Research?
 Single-thread research inherits confirmation bias and stays trapped in chat logs. tReesearch persists reusable Markdown Q/R files, enforces independent refutation in fresh contexts, and mechanically verifies citations via `--check`.
+
+### Q. Does every question cost ~1M tokens? Can I run it more lightly?
+No. Use `depth: "quick"` (5 agents, mostly lighter model, no refutation) for exploratory questions, and run `mode: "verify"` (9–12 agents) later only on questions you will act on. Claims already settled in the `反証の記録` section are never re-tested.
 
 ### Q. Is Claude Code required?
 No. Antigravity has a native workflow script (`question_research_antigravity.py`), and Codex, ChatGPT, and Gemini can run the exact same workflow via [PLAYBOOK.md](skills/treesearch/PLAYBOOK.md).
