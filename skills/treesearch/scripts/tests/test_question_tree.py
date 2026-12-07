@@ -200,13 +200,13 @@ class QuestionTreeTest(unittest.TestCase):
         self._put_source("R1_紹介.md", _source("R1", "紹介", read="紹介"))
         self._put_source("R2_本文.md", _source("R2", "本文"))
         facts = "\n## 出典つきの事実\n\n"
-        self._put("Q1_a.md", _question("Q1", "a", certainty="確定") + facts + "- [R1](../sources/R1_紹介.md)\n")
+        self._put("Q1_a.md", _question("Q1", "a", certainty="確定", status="確かめ済み") + facts + "- [R1](../sources/R1_紹介.md)\n")
         self._put("Q2_b.md", _question("Q2", "b") + facts + "- [R2](../sources/R2_本文.md)\n")
         errors = "\n".join(qt.run(write=False, root=self.root))
         self.assertIn("certainty 確定 but every cited source is read=紹介", errors)
         self._put(
             "Q1_a.md",
-            _question("Q1", "a", certainty="確定") + facts + "- [R1](../sources/R1_紹介.md) [R2](../sources/R2_本文.md)\n",
+            _question("Q1", "a", certainty="確定", status="確かめ済み") + facts + "- [R1](../sources/R1_紹介.md) [R2](../sources/R2_本文.md)\n",
         )
         self.assertEqual(qt.run(write=True, root=self.root), [])
 
@@ -233,7 +233,7 @@ class QuestionTreeTest(unittest.TestCase):
         self._put_source("R2_本文.md", _source("R2", "本文"))
         self._put(
             "Q1_a.md",
-            _question("Q1", "a", certainty="確定")
+            _question("Q1", "a", certainty="確定", status="確かめ済み")
             + "\n## 出典つきの事実\n\n- 事実 — [R1](../sources/R1_紹介.md)\n"
             + "\n## 反証で落ちた主張\n\n- 主張 — [R2](../sources/R2_本文.md)\n",
         )
@@ -242,11 +242,29 @@ class QuestionTreeTest(unittest.TestCase):
 
     def test_rejects_certain_answer_with_only_url_facts(self) -> None:
         facts = "\n## 出典つきの事実\n\n- 事実 — [出典](https://example.org/a)\n"
-        self._put("Q1_a.md", _question("Q1", "a", certainty="確定") + facts)
+        self._put("Q1_a.md", _question("Q1", "a", certainty="確定", status="確かめ済み") + facts)
         errors = "\n".join(qt.run(write=False, root=self.root))
         self.assertIn("certainty 確定 but 出典つきの事実 links no source file", errors)
         self._put("Q1_a.md", _question("Q1", "a", certainty="候補") + facts)
         self.assertEqual(qt.run(write=True, root=self.root), [])
+
+    def test_certain_answer_needs_verified_status(self) -> None:
+        self._put_source("R1_a.md", _source("R1", "a"))
+        facts = "\n## 出典つきの事実\n\n- 事実 — [R1](../sources/R1_a.md)\n"
+        self._put("Q1_a.md", _question("Q1", "a", certainty="確定", status="答えあり") + facts)
+        errors = "\n".join(qt.run(write=False, root=self.root))
+        self.assertIn("certainty 確定 needs status 確かめ済み", errors)
+        self._put("Q1_a.md", _question("Q1", "a", certainty="候補", status="答えあり") + facts)
+        self.assertEqual(qt.run(write=True, root=self.root), [])
+        self._put("Q1_a.md", _question("Q1", "a", certainty="確定", status="確かめ済み") + facts)
+        self.assertEqual(qt.run(write=True, root=self.root), [])
+
+    def test_depth_is_optional_and_checked(self) -> None:
+        self._put("Q1_a.md", _question("Q1", "a", depth="quick"))
+        self.assertEqual(qt.run(write=True, root=self.root), [])
+        self._put("Q1_a.md", _question("Q1", "a", depth="ふかく"))
+        errors = "\n".join(qt.run(write=False, root=self.root))
+        self.assertIn("depth 'ふかく'", errors)
 
     def test_rejects_zero_padded_ids(self) -> None:
         self._put_source("R01_b.md", _source("R01", "b"))

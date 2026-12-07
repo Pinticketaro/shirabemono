@@ -37,7 +37,7 @@ Workflow({
 > **チャットでの指示の例**
 > 「`<skill>/workflow/question_research_antigravity.py` を `run_workflow` で実行して、問い `Q1-1` を調べて。`writer` は `Antigravity`。」
 
-- 任意の Args：`root`（省くとワークスペースのルート）、`skillDir`（省くと `<root>/_skill`）、`angles`（観点の数 3〜5、既定 3）、`maxClaims`（反証にかける主張の上限、既定 3、最大 8）、`full: true`（主張 5 件・毎回 3 者反証）
+- 任意の Args：`root`（省くとワークスペースのルート）、`skillDir`（省くと `<root>/_skill`）、`depth`（`quick`・`standard`・`deep`）、`mode`（`verify` で反証だけ）、`angles`（観点の数 2〜5）、`maxClaims`（反証にかける主張の上限 0〜8）、`searches`（調べる人のツールの呼び出しの上限）、`full: true`（`depth: "deep"` と同じ）
 
 ### C. Codex など、サブエージェントを使えるハーネス
 
@@ -45,6 +45,12 @@ Workflow({
 
 > **親のエージェントへの指示の例**
 > 「`<root>` の調査の手順書（`question_tree.json` の procedure）と `<skill>/PLAYBOOK.md` に従い、問い `Q1-1` を 5 つの段階（範囲 → 3 観点の並列調査 → 主張の整理 → 上位 3 件の主張への 2〜3 者の独立した反証 → まとめと `question_tree.py --check`）で調べて。`owner`・`read_by` は `Codex` にして。」
+
+### 深さと verify（どのハーネスも同じ）
+
+- 深さ（`depth`）の値は、調査の手順書の §4 の表のとおり。quick は反証しない（状態は「答えあり」、確実度は「候補」まで）
+- verify：答えの済んだ問いを、調べ直さずに反証だけにかける。答えと「出典つきの事実」から主張を取り出し、「反証の記録」で残った・落ちたと決まった主張は除いて、反証にかける。結果は「反証の記録」に 1 行ずつ足す
+- C・D の手で回すときも、quick なら手順 1 と 3 だけ、verify なら手順 2 と 3 だけを行う
 
 ### D. ChatGPT・Gemini などのチャット（手で回す）
 

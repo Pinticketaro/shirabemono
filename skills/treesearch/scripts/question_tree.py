@@ -31,6 +31,7 @@ _STR_KEYS = _PATH_KEYS + ("ideas_file", "use_section")
 
 STATUSES = ("まだ", "調査中", "答えあり", "確かめ済み")
 CERTAINTIES = ("未検証", "候補", "確定")
+DEPTHS = ("quick", "standard", "deep")
 REQUIRED_KEYS = ("id", "needed_by", "status", "certainty", "owner", "tags")
 SOURCE_KINDS = ("論文", "製品の資料", "ソースコード", "記事")
 SOURCE_READS = ("本文", "要旨", "紹介")
@@ -166,6 +167,7 @@ class Question:
     needed_by: List[str] = field(default_factory=list)
     status: str = ""
     certainty: str = ""
+    depth: str = ""
     owner: str = ""
     tags: List[str] = field(default_factory=list)
     cited: List[str] = field(default_factory=list)
@@ -275,6 +277,7 @@ def load_questions(questions_dir: Path, sources_dir: Path) -> Tuple[List[Questio
                 needed_by=needed_by,
                 status=str(data["status"]),
                 certainty=str(data["certainty"]),
+                depth=str(data.get("depth", "")),
                 owner=str(data["owner"]),
                 tags=tags,
                 cited=cited,
@@ -378,6 +381,11 @@ def validate(
             errors.append(f"{q.path}: status '{q.status}' not in {list(STATUSES)}")
         if q.certainty not in CERTAINTIES:
             errors.append(f"{q.path}: certainty '{q.certainty}' not in {list(CERTAINTIES)}")
+        elif q.certainty == "確定" and q.status != "確かめ済み":
+            # 理由: 反証にかけていない・確かめられなかった主張が残る答えを「確定」と書くと、確かめ済みと見分けがつかない
+            errors.append(f"{q.path}: certainty 確定 needs status 確かめ済み (now '{q.status}'; use 候補, or run mode verify)")
+        if q.depth and q.depth not in DEPTHS:
+            errors.append(f"{q.path}: depth '{q.depth}' not in {list(DEPTHS)}")
         if q.owner not in owners:
             errors.append(f"{q.path}: owner '{q.owner}' not in {list(owners)}")
         for tag in q.tags:
