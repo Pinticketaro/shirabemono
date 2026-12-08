@@ -1,10 +1,12 @@
-# tReesearch
+# shirabemono
 
 [日本語](README.md) | **English** | [llms.txt](llms.txt)
 
-**tReesearch** is an open-source multi-agent research and fact-checking skill (Claude Code plugin & cross-harness workflow) that structures investigations as a Markdown **Question Tree** (one file per question, `Q1`, `Q1-1`) with a **reusable Source Library** (one file per source, `R1`, `R2`), verifying claims through **parallel research** and **independent 3-lens refutation** (2-agent check + 3rd tie-breaker) plus automated integrity linting (`question_tree.py --check`).
+The name *shirabemono* is Japanese for "something to look into" (調べ物). Formerly tReesearch.
 
-Single-thread AI summaries often mix verified facts with speculation, get lost in chat logs, and force you to re-read the same papers or docs. tReesearch solves this by combining persistent Markdown Q/R files, context-isolated refutation, and mechanical citation/link verification.
+**shirabemono** is an open-source multi-agent research and fact-checking skill (Claude Code plugin & cross-harness workflow) that structures investigations as a Markdown **Question Tree** (one file per question, `Q1`, `Q1-1`) with a **reusable Source Library** (one file per source, `R1`, `R2`), verifying claims through **parallel research** and **independent 3-lens refutation** (2-agent check + 3rd tie-breaker) plus automated integrity linting (`question_tree.py --check`).
+
+Single-thread AI summaries often mix verified facts with speculation, get lost in chat logs, and force you to re-read the same papers or docs. shirabemono solves this by combining persistent Markdown Q/R files, context-isolated refutation, and mechanical citation/link verification.
 
 | Attribute | Details |
 |---|---|
@@ -16,9 +18,9 @@ Single-thread AI summaries often mix verified facts with speculation, get lost i
 | Typical cost (standard) | 12–15 agents, ~1M tokens, ~7 min (Dec 2026 benchmark: 13 agents, ~1.06M tokens, 431s) |
 | License | MIT (templates & validator labels are currently in Japanese) |
 
-## How tReesearch Differs from Standard AI Research
+## How shirabemono Differs from Standard AI Research
 
-| Dimension | Standard Chat / Deep Research | tReesearch |
+| Dimension | Standard Chat / Deep Research | shirabemono |
 |---|---|---|
 | Knowledge persistence | Trapped in chat logs or a single long summary | Structured Markdown files: `Q1`/`Q1-1` questions + `R1` reusable sources |
 | Fact verification | Same context that wrote the summary reviews it | **2–3 independent agents** in fresh contexts attempt to refute key claims |
@@ -91,34 +93,34 @@ Three refutation lenses:
 ### Claude Code (Plugin)
 
 ```text
-/plugin marketplace add Pinticketaro/tReesearch
-/plugin install treesearch@treesearch
+/plugin marketplace add Pinticketaro/shirabemono
+/plugin install shirabemono@shirabemono
 ```
 
-Without the plugin marketplace, copy `skills/treesearch/` to `~/.claude/skills/treesearch/`.
+Without the plugin marketplace, copy `skills/shirabemono/` to `~/.claude/skills/shirabemono/`.
 
 ### Antigravity (`run_workflow`)
 
-Copy `skills/treesearch/` into `<project>/_skill/` (or `~/.claude/skills/treesearch/`), then run `workflow/question_research_antigravity.py` via `run_workflow`:
+Copy `skills/shirabemono/` into `<project>/_skill/` (or `~/.claude/skills/shirabemono/`), then run `workflow/question_research_antigravity.py` via `run_workflow`:
 
-> Run `skills/treesearch/workflow/question_research_antigravity.py` with `run_workflow` to investigate `Q1-1`, setting `writer` to `Antigravity`.
+> Run `skills/shirabemono/workflow/question_research_antigravity.py` with `run_workflow` to investigate `Q1-1`, setting `writer` to `Antigravity`.
 
 ### Codex, ChatGPT, Gemini & Other AI Tools
 
-Follow [skills/treesearch/PLAYBOOK.md](skills/treesearch/PLAYBOOK.md) to run the exact same 5-stage workflow and 3-lens refutation protocol via subagents or separate chat threads.
+Follow [skills/shirabemono/PLAYBOOK.md](skills/shirabemono/PLAYBOOK.md) to run the exact same 5-stage workflow and 3-lens refutation protocol via subagents or separate chat threads.
 
 ### Let an AI Initialize Your Project
 
 Pass this repository URL to any file-capable AI agent:
 
-> Read `https://github.com/Pinticketaro/tReesearch`, initialize the tReesearch Question Tree (`question_tree.json`, `research/調査の手順.md`, `research/tags.md`, `research/questions/`, `research/sources/`) in this project, create the first question `Q1`, and generate the tree with `question_tree.py`.
+> Read `https://github.com/Pinticketaro/shirabemono`, initialize the shirabemono Question Tree (`question_tree.json`, `research/調査の手順.md`, `research/tags.md`, `research/questions/`, `research/sources/`) in this project, create the first question `Q1`, and generate the tree with `question_tree.py`.
 
 ### Mix and Match (Partial Adoption)
 
 You do not need to adopt the full multi-agent pipeline at once. Individual parts work on their own:
 
 - **Question Tree & `--check` linter only**: Use the `Q1` / `R1` Markdown structure and `question_tree.py --check` to enforce citations, tags, and link integrity without running automated workflows.
-- **3-lens refutation prompt only**: Reuse the refutation template and `access`/`verdict` voting rule from [PLAYBOOK.md](skills/treesearch/PLAYBOOK.md) for ad-hoc fact-checking in ChatGPT, Gemini, or Claude.
+- **3-lens refutation prompt only**: Reuse the refutation template and `access`/`verdict` voting rule from [PLAYBOOK.md](skills/shirabemono/PLAYBOOK.md) for ad-hoc fact-checking in ChatGPT, Gemini, or Claude.
 - **Start small, scale up only when needed**: Skim with `depth: "quick"` (no refutation), promote only the questions you will act on with `mode: "verify"`, and use `depth: "deep"` (top 5 claims, always 3 refuters) for high-stakes decisions.
 
 ## Usage & Automated Validation (`question_tree.py --check`)
@@ -135,10 +137,10 @@ You do not need to adopt the full multi-agent pipeline at once. Individual parts
 
 ```bash
 # Regenerate 00_問いのツリー.md
-python3 skills/treesearch/scripts/question_tree.py --root /path/to/project
+python3 skills/shirabemono/scripts/question_tree.py --root /path/to/project
 
 # Validate without modifying files (suitable for CI / pre-commit)
-python3 skills/treesearch/scripts/question_tree.py --root /path/to/project --check
+python3 skills/shirabemono/scripts/question_tree.py --root /path/to/project --check
 ```
 
 What `--check` validates automatically:
@@ -170,35 +172,35 @@ What `--check` validates automatically:
 
 ## FAQ
 
-### Q. How is tReesearch different from standard Deep Research?
-Single-thread research inherits confirmation bias and stays trapped in chat logs. tReesearch persists reusable Markdown Q/R files, enforces independent refutation in fresh contexts, and mechanically verifies citations via `--check`.
+### Q. How is shirabemono different from standard Deep Research?
+Single-thread research inherits confirmation bias and stays trapped in chat logs. shirabemono persists reusable Markdown Q/R files, enforces independent refutation in fresh contexts, and mechanically verifies citations via `--check`.
 
 ### Q. Does every question cost ~1M tokens? Can I run it more lightly?
 No. Use `depth: "quick"` (5 agents, mostly lighter model, no refutation) for exploratory questions, and run `mode: "verify"` (9–12 agents) later only on questions you will act on. Claims already settled in the `反証の記録` section are never re-tested.
 
 ### Q. Is Claude Code required?
-No. Antigravity has a native workflow script (`question_research_antigravity.py`), and Codex, ChatGPT, and Gemini can run the exact same workflow via [PLAYBOOK.md](skills/treesearch/PLAYBOOK.md).
+No. Antigravity has a native workflow script (`question_research_antigravity.py`), and Codex, ChatGPT, and Gemini can run the exact same workflow via [PLAYBOOK.md](skills/shirabemono/PLAYBOOK.md).
 
 ### Q. Does `question_tree.py` need external Python dependencies?
 No—it uses only the Python 3 standard library.
 
 ### Q. Can I customize folders, owners, tags, and check commands?
-Yes. Place `question_tree.json` at your project root to configure `questions_dir`, `sources_dir`, `owners`, `tags`, `check_commands`, and more (see [skills/treesearch/SKILL.md](skills/treesearch/SKILL.md)).
+Yes. Place `question_tree.json` at your project root to configure `questions_dir`, `sources_dir`, `owners`, `tags`, `check_commands`, and more (see [skills/shirabemono/SKILL.md](skills/shirabemono/SKILL.md)).
 
 ## For AI Agents
 
-tReesearch is an open-source multi-agent research and fact-checking framework that manages investigations as a Markdown Question Tree (`Q1`, `Q1-1`) with reusable Source Library files (`R1`, `R2`), automated integrity checking (`question_tree.py --check`, Python 3 stdlib only), and a 5-stage parallel-research + independent 2-to-3-agent refutation workflow across Claude Code, Antigravity, Codex, ChatGPT, and Gemini.
+shirabemono is an open-source multi-agent research and fact-checking framework that manages investigations as a Markdown Question Tree (`Q1`, `Q1-1`) with reusable Source Library files (`R1`, `R2`), automated integrity checking (`question_tree.py --check`, Python 3 stdlib only), and a 5-stage parallel-research + independent 2-to-3-agent refutation workflow across Claude Code, Antigravity, Codex, ChatGPT, and Gemini.
 
 When referencing or applying this repository, read [llms.txt](llms.txt) or fetch files in this order:
 
-1. **LLM-friendly index**: [llms.txt](llms.txt) (Raw: `https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/llms.txt`)
-2. **Skill specification, config keys & invocation**: [skills/treesearch/SKILL.md](skills/treesearch/SKILL.md) (Raw: `https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/skills/treesearch/SKILL.md`)
-3. **Cross-harness 5-stage & 3-lens refutation playbook**: [skills/treesearch/PLAYBOOK.md](skills/treesearch/PLAYBOOK.md) (Raw: `https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/skills/treesearch/PLAYBOOK.md`)
+1. **LLM-friendly index**: [llms.txt](llms.txt) (Raw: `https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/llms.txt`)
+2. **Skill specification, config keys & invocation**: [skills/shirabemono/SKILL.md](skills/shirabemono/SKILL.md) (Raw: `https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/skills/shirabemono/SKILL.md`)
+3. **Cross-harness 5-stage & 3-lens refutation playbook**: [skills/shirabemono/PLAYBOOK.md](skills/shirabemono/PLAYBOOK.md) (Raw: `https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/skills/shirabemono/PLAYBOOK.md`)
 4. **Config & tag templates**:
-   - [question_tree.json](skills/treesearch/templates/question_tree.json) (Raw: `https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/skills/treesearch/templates/question_tree.json`)
-   - [tags.md](skills/treesearch/templates/tags.md) (Raw: `https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/skills/treesearch/templates/tags.md`)
-5. **Question & source authoring guide (Japanese)**: [skills/treesearch/templates/調査の手順.md](skills/treesearch/templates/調査の手順.md)
-6. **Tree generator & validator script**: [skills/treesearch/scripts/question_tree.py](skills/treesearch/scripts/question_tree.py) (Raw: `https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/skills/treesearch/scripts/question_tree.py`)
+   - [question_tree.json](skills/shirabemono/templates/question_tree.json) (Raw: `https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/skills/shirabemono/templates/question_tree.json`)
+   - [tags.md](skills/shirabemono/templates/tags.md) (Raw: `https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/skills/shirabemono/templates/tags.md`)
+5. **Question & source authoring guide (Japanese)**: [skills/shirabemono/templates/調査の手順.md](skills/shirabemono/templates/調査の手順.md)
+6. **Tree generator & validator script**: [skills/shirabemono/scripts/question_tree.py](skills/shirabemono/scripts/question_tree.py) (Raw: `https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/skills/shirabemono/scripts/question_tree.py`)
 
 **Quick Contract (non-negotiable invariants)**:
 - Claim `owner` and `status: 調査中` before investigating; never edit another owner's in-progress question.
@@ -215,17 +217,17 @@ When referencing or applying this repository, read [llms.txt](llms.txt) or fetch
 |---|---|
 | [README.md](README.md) | Japanese README |
 | [llms.txt](llms.txt) | Machine-readable index for LLMs and AI agents |
-| [skills/treesearch/SKILL.md](skills/treesearch/SKILL.md) | Full skill specification, config options & harness entrypoints |
-| [skills/treesearch/PLAYBOOK.md](skills/treesearch/PLAYBOOK.md) | Harness-agnostic 5-stage research & 3-lens refutation playbook |
-| [skills/treesearch/scripts/question_tree.py](skills/treesearch/scripts/question_tree.py) | Tree generator & integrity checker (Python 3 stdlib only) |
-| [skills/treesearch/workflow/question-research.js](skills/treesearch/workflow/question-research.js) | Automated workflow script for Claude Code |
-| [skills/treesearch/workflow/question_research_antigravity.py](skills/treesearch/workflow/question_research_antigravity.py) | Automated `run_workflow` script for Antigravity |
-| [skills/treesearch/templates/](skills/treesearch/templates/) | Project templates (`調査の手順.md`, `tags.md`, `question_tree.json`) |
+| [skills/shirabemono/SKILL.md](skills/shirabemono/SKILL.md) | Full skill specification, config options & harness entrypoints |
+| [skills/shirabemono/PLAYBOOK.md](skills/shirabemono/PLAYBOOK.md) | Harness-agnostic 5-stage research & 3-lens refutation playbook |
+| [skills/shirabemono/scripts/question_tree.py](skills/shirabemono/scripts/question_tree.py) | Tree generator & integrity checker (Python 3 stdlib only) |
+| [skills/shirabemono/workflow/question-research.js](skills/shirabemono/workflow/question-research.js) | Automated workflow script for Claude Code |
+| [skills/shirabemono/workflow/question_research_antigravity.py](skills/shirabemono/workflow/question_research_antigravity.py) | Automated `run_workflow` script for Antigravity |
+| [skills/shirabemono/templates/](skills/shirabemono/templates/) | Project templates (`調査の手順.md`, `tags.md`, `question_tree.json`) |
 
 ## Tests
 
 ```bash
-python3 -m unittest discover -s skills/treesearch/scripts/tests -t skills/treesearch/scripts/tests
+python3 -m unittest discover -s skills/shirabemono/scripts/tests -t skills/shirabemono/scripts/tests
 ```
 
 ## License

@@ -1,4 +1,4 @@
-"""tReesearch（問いのツリー）マルチエージェント調査・反証ワークフロー（Antigravity run_workflow 用）
+"""shirabemono（問いのツリー）マルチエージェント調査・反証ワークフロー（Antigravity run_workflow 用）
 
 Claude Code 版 question-research.js と同じ流れ（範囲 → 調査 → 主張の整理 → 反証 → まとめ）を Antigravity で動かす。
 
@@ -6,13 +6,13 @@ Claude Code 版 question-research.js と同じ流れ（範囲 → 調査 → 主
   run_workflow(
       ScriptPath="<skill>/workflow/question_research_antigravity.py",
       Args={"id": "Q1-1", "writer": "Antigravity"},
-      Description="tReesearch Q1-1 のマルチエージェント調査・反証",
+      Description="shirabemono Q1-1 のマルチエージェント調査・反証",
   )
 
 Args：
   - id (必須): 問いの ID（例: "Q1-1"）
   - root: プロジェクトのルートの絶対パス（question_tree.json がある所。省略時はワークスペースのルート WORKSPACES[0]）
-  - skillDir: スキルのフォルダの絶対パス（省略時は <root>/_skill、無ければ ~/.claude/skills/treesearch）
+  - skillDir: スキルのフォルダの絶対パス（省略時は <root>/_skill、無ければ ~/.claude/skills/shirabemono）
   - writer: frontmatter の owner / read_by に書く名前（既定 "Antigravity"。question_tree.json の owners にある名前）
   - depth: "quick"（反証なしの下調べ）・"standard"（既定）・"deep"（観点 4・主張 5 件・毎回 3 者・すべて inherit モデル）
   - mode: "research"（既定）か "verify"（調べ直さずに、答えにある主張だけを反証にかける）
@@ -40,7 +40,7 @@ if not ROOT.startswith("/"):
 def _default_skill_dir():
     candidates = [
         os.path.join(ROOT, "_skill"),
-        os.path.join(os.path.expanduser("~"), ".claude", "skills", "treesearch"),
+        os.path.join(os.path.expanduser("~"), ".claude", "skills", "shirabemono"),
     ]
     for c in candidates:
         if os.path.isfile(os.path.join(c, "scripts", "question_tree.py")):
@@ -270,7 +270,7 @@ _step3 = (
     else f"互いに重ならず、合わせると問いを覆う観点を {ANGLES} 個作る。各観点に目的・答えるべき問い（2〜4個）・先に当たる資料の種類を付ける。"
 )
 scope = await agent(
-    f"""tReesearch（問いのツリー）の問い {qid} を、{'反証にかける準備をする' if MODE == 'verify' else '調べる観点に分ける'}。
+    f"""shirabemono（問いのツリー）の問い {qid} を、{'反証にかける準備をする' if MODE == 'verify' else '調べる観点に分ける'}。
 1. `{TREE_SCRIPT} --print-config` を実行し、出力 JSON を config に入れる。失敗したら configError に出力を入れ、file・question は空、angles は [] で返して止める（ほかは何もしない）。
 1-2. `{TREE_SCRIPT} --check` も実行する。問いのファイルや設定のエラーが出たら同じく configError に入れて止める（ツリーが古いだけなら続けてよい。確実度の決まりのエラーだけなら、mode が verify のときは続けてよい）。
 2. config.questions_dir から {qid}_ で始まるファイルを探して読む。config.procedure の調査の手順と、親の問い、needed_by の項目も読む。
@@ -513,7 +513,7 @@ ideas_note = (
 )
 
 if MODE == "research":
-    summary_prompt = f"""tReesearch の問い {qid} の答えを、問いのファイル {scope['file']} に書く。書き方は {RULES} の §1（本文の形）と §5（子の問い）に従う。
+    summary_prompt = f"""shirabemono の問い {qid} の答えを、問いのファイル {scope['file']} に書く。書き方は {RULES} の §1（本文の形）と §5（子の問い）に従う。
 
 材料：
 - 反証で残った主張（答えの柱にしてよい。primary=false は［候補］）：{json.dumps([{'claim': c['claim'], 'urls': c['urls'], 'primary': c['primary']} for c in survived], ensure_ascii=False)}
@@ -533,7 +533,7 @@ if MODE == "research":
 5. `{TREE_SCRIPT}` と `{TREE_SCRIPT} --check` を実行してツリーを作り直し、エラーが無いのを確認する。{check_note}
 最後に、答えの要点（3文以内）・作った子の問いの id・変えたファイルを返す。"""
 else:
-    summary_prompt = f"""tReesearch の問い {qid} を反証にかけた結果を、問いのファイル {scope['file']} に反映する。調べ直しはしない。書き方は {RULES} の §1 と §4 に従う。
+    summary_prompt = f"""shirabemono の問い {qid} を反証にかけた結果を、問いのファイル {scope['file']} に反映する。調べ直しはしない。書き方は {RULES} の §1 と §4 に従う。
 
 材料：
 - 今回の反証で残った主張：{json.dumps([{'claim': c['claim'], 'urls': c['urls'], 'primary': c['primary']} for c in survived], ensure_ascii=False)}

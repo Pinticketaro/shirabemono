@@ -1,12 +1,12 @@
 {
-  "name": "treesearch",
-  "description": "tReesearch：調査を問いのツリーで管理し、並列調査と反証で答えるスキル",
+  "name": "shirabemono",
+  "description": "shirabemono：調査を問いのツリーで管理し、並列調査と反証で答えるスキル",
   "owner": {
     "name": "Pinticketaro"
   },
   "plugins": [
     {
-      "name": "treesearch",
+      "name": "shirabemono",
       "source": "./",
       "description": "調査を問いのツリーで管理し、並列調査と反証で答えるスキル（Claude Code・Antigravity・ほかのハーネス用の手順つき）"
     }

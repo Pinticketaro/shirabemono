@@ -1,29 +1,29 @@
-# tReesearch
+# shirabemono
 
-> Open-source multi-agent research and fact-checking framework (v0.2.0, Claude Code plugin & cross-harness workflow) that manages investigations as a Markdown Question Tree (`Q1`, `Q1-1`) with reusable Source Library files (`R1`, `R2`), automated integrity checking (`question_tree.py --check`, Python 3 stdlib only), configurable depth (`quick` / `standard` / `deep`) + `mode: verify` refute-only passes, and a 5-stage parallel-research + independent 3-lens refutation pipeline across Claude Code, Antigravity, Codex, ChatGPT, and Gemini.
+> Open-source multi-agent research and fact-checking framework (v0.3.0, Claude Code plugin & cross-harness workflow) that manages investigations as a Markdown Question Tree (`Q1`, `Q1-1`) with reusable Source Library files (`R1`, `R2`), automated integrity checking (`question_tree.py --check`, Python 3 stdlib only), configurable depth (`quick` / `standard` / `deep`) + `mode: verify` refute-only passes, and a 5-stage parallel-research + independent 3-lens refutation pipeline across Claude Code, Antigravity, Codex, ChatGPT, and Gemini.
 
 ## Core Documentation
 
-- [README (Japanese)](https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/README.md): User-facing overview, comparison table, setup, CLI usage, benchmarks, FAQ, and AI agent contract.
-- [README (English)](https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/README.en.md): Full English documentation.
-- [SKILL.md](https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/skills/treesearch/SKILL.md): Canonical skill specification, `question_tree.json` schema, and harness invocation instructions.
-- [PLAYBOOK.md](https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/skills/treesearch/PLAYBOOK.md): Cross-harness 5-stage research & 3-lens refutation playbook with copy-paste refutation prompt and `access`/`verdict` majority-voting rules.
+- [README (Japanese)](https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/README.md): User-facing overview, comparison table, setup, CLI usage, benchmarks, FAQ, and AI agent contract.
+- [README (English)](https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/README.en.md): Full English documentation.
+- [SKILL.md](https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/skills/shirabemono/SKILL.md): Canonical skill specification, `question_tree.json` schema, and harness invocation instructions.
+- [PLAYBOOK.md](https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/skills/shirabemono/PLAYBOOK.md): Cross-harness 5-stage research & 3-lens refutation playbook with copy-paste refutation prompt and `access`/`verdict` majority-voting rules.
 
 ## Scripts & Workflows
 
-- [question_tree.py](https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/skills/treesearch/scripts/question_tree.py): Tree generator and `--check` integrity validator (Python 3 standard library only).
-- [question-research.js](https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/skills/treesearch/workflow/question-research.js): Automated 5-stage multi-agent workflow for Claude Code.
-- [question_research_antigravity.py](https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/skills/treesearch/workflow/question_research_antigravity.py): Automated 5-stage `run_workflow` script for Antigravity.
+- [question_tree.py](https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/skills/shirabemono/scripts/question_tree.py): Tree generator and `--check` integrity validator (Python 3 standard library only).
+- [question-research.js](https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/skills/shirabemono/workflow/question-research.js): Automated 5-stage multi-agent workflow for Claude Code.
+- [question_research_antigravity.py](https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/skills/shirabemono/workflow/question_research_antigravity.py): Automated 5-stage `run_workflow` script for Antigravity.
 
 ## Templates
 
-- [question_tree.json](https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/skills/treesearch/templates/question_tree.json): Default project configuration (`questions_dir`, `sources_dir`, `owners`, `tags`, `check_commands`).
-- [tags.md](https://raw.githubusercontent.com/Pinticketaro/tReesearch/main/skills/treesearch/templates/tags.md): Controlled tag vocabulary template.
-- [調査の手順.md](https://github.com/Pinticketaro/tReesearch/blob/main/skills/treesearch/templates/%E8%AA%BF%E6%9F%BB%E3%81%AE%E6%89%8B%E9%A0%86.md): Question and source authoring procedure guide (Japanese).
+- [question_tree.json](https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/skills/shirabemono/templates/question_tree.json): Default project configuration (`questions_dir`, `sources_dir`, `owners`, `tags`, `check_commands`).
+- [tags.md](https://raw.githubusercontent.com/Pinticketaro/shirabemono/main/skills/shirabemono/templates/tags.md): Controlled tag vocabulary template.
+- [調査の手順.md](https://github.com/Pinticketaro/shirabemono/blob/main/skills/shirabemono/templates/%E8%AA%BF%E6%9F%BB%E3%81%AE%E6%89%8B%E9%A0%86.md): Question and source authoring procedure guide (Japanese).
 
 ## Key Facts & Invariants
 
-- Install in Claude Code: `/plugin marketplace add Pinticketaro/tReesearch` then `/plugin install treesearch@treesearch`.
+- Install in Claude Code: `/plugin marketplace add Pinticketaro/shirabemono` then `/plugin install shirabemono@shirabemono`.
 - Depth presets (`depth`): `quick` = 2 angles, no refutation, 5 agents; `standard` (default) = 3 angles, top 3 claims, 2 refuters (+ 3rd tie-breaker), 12–15 agents, ~1M tokens, ~7 minutes; `deep` (= `full: true`) = 4 angles, top 5 claims, always 3 refuters, 22 agents. Override with `angles`, `maxClaims` (0 = no refutation), `searches`.
 - `mode: "verify"`: refute the claims already in an answered question without re-researching; settled claims in the "反証の記録" section are not re-tested.
 - Certainty `確定` is only valid when status is `確かめ済み`; `question_tree.py --check` enforces this.

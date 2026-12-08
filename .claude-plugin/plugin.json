@@ -1,11 +1,11 @@
 {
-  "name": "treesearch",
-  "version": "0.2.0",
-  "description": "tReesearch: 調査を「問いのツリー」（1 問 1 ファイルの問い・1 本 1 ファイルの出典・自動で作る一覧）で管理し、問いを観点ごとの並列調査と主張ごとの反証で答えるスキル",
+  "name": "shirabemono",
+  "version": "0.3.0",
+  "description": "shirabemono: 調査を「問いのツリー」（1 問 1 ファイルの問い・1 本 1 ファイルの出典・自動で作る一覧）で管理し、問いを観点ごとの並列調査と主張ごとの反証で答えるスキル",
   "author": {
     "name": "Pinticketaro"
   },
-  "repository": "https://github.com/Pinticketaro/tReesearch",
+  "repository": "https://github.com/Pinticketaro/shirabemono",
   "license": "MIT",
   "keywords": [
     "research",

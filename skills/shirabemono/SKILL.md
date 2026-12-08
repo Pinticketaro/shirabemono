@@ -1,9 +1,9 @@
 ---
-name: treesearch
-description: tReesearch。調査を「問いのツリー」（1 問 1 ファイルの問い、1 本 1 ファイルの出典、自動で作る一覧）で管理し、問い 1 つを、観点ごとの並列調査と主張ごとの反証（2 者で決まらなければ 3 者目）で答えるスキル。深さ（quick・standard・deep）を選べ、答えの済んだ問いに反証だけをかけ直せる。「問いのツリーを作って」「調査を問いで管理したい」「この問いを調べて」「Q1-2 を調べて」「さっと下調べして」「Q1 を確かめて」「出典をツリーに入れて」「tReesearch で調べて」「question-research を動かして」のときに使う。
+name: shirabemono
+description: shirabemono。調査を「問いのツリー」（1 問 1 ファイルの問い、1 本 1 ファイルの出典、自動で作る一覧）で管理し、問い 1 つを、観点ごとの並列調査と主張ごとの反証（2 者で決まらなければ 3 者目）で答えるスキル。深さ（quick・standard・deep）を選べ、答えの済んだ問いに反証だけをかけ直せる。「問いのツリーを作って」「調査を問いで管理したい」「この問いを調べて」「Q1-2 を調べて」「さっと下調べして」「Q1 を確かめて」「出典をツリーに入れて」「shirabemono で調べて」「question-research を動かして」のときに使う。
 ---
 
-# tReesearch（問いのツリー）
+# shirabemono（問いのツリー）
 
 調査を「問い」の単位で管理する。問いは親子の id（`Q1`・`Q1-2`）でツリーになり、論文などの出典は別のファイルにして複数の問いから使う。一覧（ツリー）は手で書かず、スクリプトが作って確かめる。問い 1 つを調べるときは、観点ごとに調べ、判断を左右する主張を別のエージェントが反証してから書く。
 
@@ -73,12 +73,12 @@ Workflow({
 })
 ```
 
-- `scriptPath`・`root`・`skillDir` は絶対パス（`~` を使わない。`echo ~` で確かめる）。`skillDir` を省くと `~/.claude/skills/treesearch` を使う
+- `scriptPath`・`root`・`skillDir` は絶対パス（`~` を使わない。`echo ~` で確かめる）。`skillDir` を省くと `~/.claude/skills/shirabemono` を使う
 - 任意の args：`depth`（`quick`・`standard`・`deep`。既定 `standard`）、`mode`（`verify` で反証だけ）、`writer`（問いの担当・出典の読んだ人に書く名前。既定 `Claude`）、`angles`（観点の数 2〜5）、`maxClaims`（反証にかける主張の数 0〜8）、`searches`（調べる人 1 人のツールの呼び出しの上限 3〜20）、`today`（反証の記録に書く日付 `YYYY-MM-DD`。省くと範囲の人が `date` で取る。ワークフローの中では `Date` が使えないため）。`full: true` は `depth: "deep"` と同じ
 
 ### Antigravity
 
-`run_workflow` で `workflow/question_research_antigravity.py` を動かす。args は `id`（必須）、`root`（省くとワークスペースのルート）、`skillDir`（省くと `<root>/_skill`、無ければ `~/.claude/skills/treesearch`）、`writer`（既定 `Antigravity`）、`depth`・`mode`・`angles`・`maxClaims`・`searches`・`full`（意味は Claude Code と同じ）。
+`run_workflow` で `workflow/question_research_antigravity.py` を動かす。args は `id`（必須）、`root`（省くとワークスペースのルート）、`skillDir`（省くと `<root>/_skill`、無ければ `~/.claude/skills/shirabemono`）、`writer`（既定 `Antigravity`）、`depth`・`mode`・`angles`・`maxClaims`・`searches`・`full`（意味は Claude Code と同じ）。
 
 ### ほかのハーネス（Codex・ChatGPT・Gemini など）
 

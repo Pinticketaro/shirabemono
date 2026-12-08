@@ -1,7 +1,7 @@
 export const meta = {
   name: 'question-research',
   description: '問いのツリーの問い 1 つを、観点ごとに調べ、主要な主張を反証し（2 者で決まらなければ 3 者目）、問いのファイルに出典つきで書く。mode: verify で、答えの済んだ問いの主張だけを反証にかける',
-  whenToUse: '問いのツリー（スキル tReesearch）の問いを調べるとき。args: { root: "/abs/project", id: "Q1-1" }（任意で depth: quick（反証なしの下調べ）・standard（既定）・deep、mode: verify（調べ直さずに反証だけ）、skillDir: スキルのフォルダ、writer: 問いと出典に書く担当の名前（既定 Claude）、angles: 観点の数 2〜5、maxClaims: 反証にかける主張の数 0〜8、searches: 調べる人 1 人のツールの呼び出しの上限、full: true は depth: deep と同じ）',
+  whenToUse: '問いのツリー（スキル shirabemono）の問いを調べるとき。args: { root: "/abs/project", id: "Q1-1" }（任意で depth: quick（反証なしの下調べ）・standard（既定）・deep、mode: verify（調べ直さずに反証だけ）、skillDir: スキルのフォルダ、writer: 問いと出典に書く担当の名前（既定 Claude）、angles: 観点の数 2〜5、maxClaims: 反証にかける主張の数 0〜8、searches: 調べる人 1 人のツールの呼び出しの上限、full: true は depth: deep と同じ）',
   phases: [
     { title: '範囲', detail: '問いを読み、調べる観点に分ける' },
     { title: '調査', detail: '観点ごとに検索と本文の読み取り', model: 'sonnet' },
@@ -24,7 +24,7 @@ const UNSAFE = /["$`\\]/
 if (UNSAFE.test(ROOT) || UNSAFE.test(SKILL) || (SKILL && !SKILL.startsWith('/'))) {
   throw new Error('args.root と args.skillDir は、" $ ` \\ を含まない絶対パスにしてください')
 }
-const SCRIPT_PATH = SKILL ? `"${SKILL}/scripts/question_tree.py"` : '~/.claude/skills/treesearch/scripts/question_tree.py'
+const SCRIPT_PATH = SKILL ? `"${SKILL}/scripts/question_tree.py"` : '~/.claude/skills/shirabemono/scripts/question_tree.py'
 const TREE_SCRIPT = `python3 ${SCRIPT_PATH} --root "${ROOT}"`
 const WRITER = (args && args.writer) || 'Claude'
 if (typeof WRITER !== 'string' || !/^[^\s"'`$\\]+$/.test(WRITER)) {
