@@ -74,7 +74,7 @@ Workflow({
 ```
 
 - `scriptPath`・`root`・`skillDir` は絶対パス（`~` を使わない。`echo ~` で確かめる）。`skillDir` を省くと `~/.claude/skills/treesearch` を使う
-- 任意の args：`depth`（`quick`・`standard`・`deep`。既定 `standard`）、`mode`（`verify` で反証だけ）、`writer`（問いの担当・出典の読んだ人に書く名前。既定 `Claude`）、`angles`（観点の数 2〜5）、`maxClaims`（反証にかける主張の数 0〜8）、`searches`（調べる人 1 人のツールの呼び出しの上限 3〜20）。`full: true` は `depth: "deep"` と同じ
+- 任意の args：`depth`（`quick`・`standard`・`deep`。既定 `standard`）、`mode`（`verify` で反証だけ）、`writer`（問いの担当・出典の読んだ人に書く名前。既定 `Claude`）、`angles`（観点の数 2〜5）、`maxClaims`（反証にかける主張の数 0〜8）、`searches`（調べる人 1 人のツールの呼び出しの上限 3〜20）、`today`（反証の記録に書く日付 `YYYY-MM-DD`。省くと範囲の人が `date` で取る。ワークフローの中では `Date` が使えないため）。`full: true` は `depth: "deep"` と同じ
 
 ### Antigravity
 

@@ -70,6 +70,7 @@ const SCOPE = {
       required: ['owners', 'questions_dir', 'sources_dir', 'tags', 'procedure', 'item_files', 'ideas_file', 'check_commands', 'use_section'],
     },
     configError: { type: 'string', description: '--print-config が失敗したときの出力。成功したら入れない' },
+    today: { type: 'string', description: '`date +%F` の出力（YYYY-MM-DD）' },
     file: { type: 'string', description: '問いのファイルの絶対パス' },
     question: { type: 'string' },
     angles: {
@@ -178,6 +179,7 @@ const scope = await agent(
     ? 'angles は [] で返す（調べ直さない）。'
     : `互いに重ならず、合わせると問いを覆う観点を ${ANGLES} 個作る。各観点に、目的・答えるべき問い（2〜4 個）・先に当たる資料の種類を付ける。`}
 ${MODE === 'verify' ? '3-2. status が「まだ」か「調査中」なら、答えがまだ無いので configError に「問いにまだ答えが無い（status：…）」と入れて止める（ファイルは書き換えない）。\n' : ''}4. 問いのファイルの frontmatter の status を「調査中」、owner を「${WRITER}」に書き換える（ほかは変えない）。
+5. \`date +%F\` を実行し、出力を today に入れる。
 個人の記録・秘密の値は観点に入れない。`,
   { label: `範囲 ${id}`, schema: SCOPE },
 )
@@ -303,8 +305,10 @@ if (!allKeyVerified) {
 const certaintyRule = allKeyVerified
   ? 'certainty は答えの柱の確実度（一次資料で確かめたものだけなら確定、紹介記事に頼るなら候補）'
   : 'certainty は「候補」か「未検証」にする（確かめ済みでないので「確定」にしない）'
-const today = new Date().toISOString().slice(0, 10)
-const recordRule = `「反証の記録」の節（無ければ「反証で落ちた主張」の後ろに作る）に、今回反証にかけた主張を 1 行ずつ足す。形は「- 残った／落ちた／確かめられず：主張 — ${today}・${WRITER}・票の数」。前の行は消さない`
+// 理由: ワークフローの中では Date が使えない（再開が壊れるため）。args.today か、範囲の人が `date` で取った日付を使う
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
+const today = [args && args.today, scope.today].find(d => typeof d === 'string' && DATE_RE.test(d)) || '日付不明'
+const recordRule = `「反証の記録」の節（無ければ「反証で落ちた主張」の後ろに作る）に、今回反証にかけた主張を 1 行ずつ足す。形は「- 残った／落ちた／確かめられず：主張 — ${today}・${WRITER}・票の数」（票の数は材料の votes。reasons の「読めなかった」は数えない）。前の行は消さない`
 
 phase('まとめ')
 const result = await agent(
@@ -312,9 +316,9 @@ const result = await agent(
     ? `問いのツリーの問い ${id} の答えを、問いのファイル ${scope.file} に書く。書き方は ${RULES} の §1（本文の形）と §5（子の問い）に従う。
 
 材料：
-- 反証で残った主張（答えの柱にしてよい。primary=false は［候補］）：${JSON.stringify(survived.map(c => ({ claim: c.claim, urls: c.urls, primary: c.primary })))}
-- 反証で落ちた主張（「反証で落ちた主張」の節へ、理由つきで）：${JSON.stringify(refuted.map(c => ({ claim: c.claim, reasons: c.reasons })))}
-- 資料を読めず確かめられなかった主張（答えの柱にしない。使うなら［候補］。「分からなかったこと」に、読めなかった理由と一緒に書く）：${JSON.stringify(unverified.map(c => ({ claim: c.claim, urls: c.urls, reasons: c.reasons })))}
+- 反証で残った主張（答えの柱にしてよい。primary=false は［候補］）：${JSON.stringify(survived.map(c => ({ claim: c.claim, urls: c.urls, primary: c.primary, votes: c.votes })))}
+- 反証で落ちた主張（「反証で落ちた主張」の節へ、理由つきで）：${JSON.stringify(refuted.map(c => ({ claim: c.claim, reasons: c.reasons, votes: c.votes })))}
+- 資料を読めず確かめられなかった主張（答えの柱にしない。使うなら［候補］。「分からなかったこと」に、読めなかった理由と一緒に書く）：${JSON.stringify(unverified.map(c => ({ claim: c.claim, urls: c.urls, reasons: c.reasons, votes: c.votes })))}
 - 反証にかけていない主張（使うなら［候補］を付ける）：${JSON.stringify(claims.filter(c => !toVerify.includes(c)).map(c => ({ claim: c.claim, urls: c.urls, primary: c.primary, key: c.key })))}
 - 出典の情報（出典のファイルを作る・追記するのに使う）：${JSON.stringify(notes.flatMap(n => n.claims.map(c => ({ url: c.url, citation: c.citation, read: c.read, sourceKind: c.sourceKind, conditions: c.conditions }))))}
 - 調査メモの食い違い・推論・分からなかったこと：${JSON.stringify(notes.map(n => ({ angle: n.angle, conflicts: n.conflicts, inferences: n.inferences, gaps: n.gaps })))}
@@ -331,9 +335,9 @@ const result = await agent(
     : `問いのツリーの問い ${id} を反証にかけた結果を、問いのファイル ${scope.file} に反映する。調べ直しはしない。書き方は ${RULES} の §1 と §4 に従う。
 
 材料：
-- 今回の反証で残った主張：${JSON.stringify(survived.map(c => ({ claim: c.claim, urls: c.urls, primary: c.primary })))}
-- 今回の反証で落ちた主張：${JSON.stringify(refuted.map(c => ({ claim: c.claim, reasons: c.reasons })))}
-- 今回も確かめられなかった主張：${JSON.stringify(unverified.map(c => ({ claim: c.claim, reasons: c.reasons })))}
+- 今回の反証で残った主張：${JSON.stringify(survived.map(c => ({ claim: c.claim, urls: c.urls, primary: c.primary, votes: c.votes })))}
+- 今回の反証で落ちた主張：${JSON.stringify(refuted.map(c => ({ claim: c.claim, reasons: c.reasons, votes: c.votes })))}
+- 今回も確かめられなかった主張：${JSON.stringify(unverified.map(c => ({ claim: c.claim, reasons: c.reasons, votes: c.votes })))}
 - 前の反証で残った主張（そのまま柱にしてよい）：${JSON.stringify(priorSurvived.map(c => c.claim))}
 
 手順：
